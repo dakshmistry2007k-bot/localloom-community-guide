@@ -20,7 +20,7 @@ K-Dub Hacks 2026 · Track 4: Smalltown Bigportal
 
 | Name | Role on the team | Contact (optional) |
 |---|---|---|
-| Mayank Saini | Team Lead | |
+| Mayank Saini | Team Lead | 647-807-6813 |
 | Daksh Mistry | Team Lead | |
 
 ---
