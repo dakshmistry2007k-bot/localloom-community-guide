@@ -10,33 +10,193 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as AddBusinessRouteImport } from './routes/add-business'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ApplicationsRouteImport } from './routes/applications'
+import { Route as DirectoryRouteImport } from './routes/directory'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as WhatsOnRouteImport } from './routes/whats-on'
+import { Route as BoardIndexRouteImport } from './routes/board/index'
+import { Route as BoardPostIdRouteImport } from './routes/board/$postId'
+import { Route as BoardNewRouteImport } from './routes/board/new'
+import { Route as BusinessIdRouteImport } from './routes/business/$id'
+import { Route as NewsStoryIdRouteImport } from './routes/news/$storyId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AddBusinessRoute = AddBusinessRouteImport.update({
+  id: '/add-business',
+  path: '/add-business',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApplicationsRoute = ApplicationsRouteImport.update({
+  id: '/applications',
+  path: '/applications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DirectoryRoute = DirectoryRouteImport.update({
+  id: '/directory',
+  path: '/directory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhatsOnRoute = WhatsOnRouteImport.update({
+  id: '/whats-on',
+  path: '/whats-on',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoardIndexRoute = BoardIndexRouteImport.update({
+  id: '/board/',
+  path: '/board/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoardPostIdRoute = BoardPostIdRouteImport.update({
+  id: '/board/$postId',
+  path: '/board/$postId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoardNewRoute = BoardNewRouteImport.update({
+  id: '/board/new',
+  path: '/board/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessIdRoute = BusinessIdRouteImport.update({
+  id: '/business/$id',
+  path: '/business/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsStoryIdRoute = NewsStoryIdRouteImport.update({
+  id: '/news/$storyId',
+  path: '/news/$storyId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/add-business': typeof AddBusinessRoute
+  '/admin': typeof AdminRoute
+  '/applications': typeof ApplicationsRoute
+  '/directory': typeof DirectoryRoute
+  '/login': typeof LoginRoute
+  '/whats-on': typeof WhatsOnRoute
+  '/board/$postId': typeof BoardPostIdRoute
+  '/board/new': typeof BoardNewRoute
+  '/business/$id': typeof BusinessIdRoute
+  '/news/$storyId': typeof NewsStoryIdRoute
+  '/board/': typeof BoardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/add-business': typeof AddBusinessRoute
+  '/admin': typeof AdminRoute
+  '/applications': typeof ApplicationsRoute
+  '/directory': typeof DirectoryRoute
+  '/login': typeof LoginRoute
+  '/whats-on': typeof WhatsOnRoute
+  '/board/$postId': typeof BoardPostIdRoute
+  '/board/new': typeof BoardNewRoute
+  '/business/$id': typeof BusinessIdRoute
+  '/news/$storyId': typeof NewsStoryIdRoute
+  '/board': typeof BoardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/add-business': typeof AddBusinessRoute
+  '/admin': typeof AdminRoute
+  '/applications': typeof ApplicationsRoute
+  '/directory': typeof DirectoryRoute
+  '/login': typeof LoginRoute
+  '/whats-on': typeof WhatsOnRoute
+  '/board/$postId': typeof BoardPostIdRoute
+  '/board/new': typeof BoardNewRoute
+  '/business/$id': typeof BusinessIdRoute
+  '/news/$storyId': typeof NewsStoryIdRoute
+  '/board/': typeof BoardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/account'
+    | '/add-business'
+    | '/admin'
+    | '/applications'
+    | '/directory'
+    | '/login'
+    | '/whats-on'
+    | '/board/$postId'
+    | '/board/new'
+    | '/business/$id'
+    | '/news/$storyId'
+    | '/board/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/account'
+    | '/add-business'
+    | '/admin'
+    | '/applications'
+    | '/directory'
+    | '/login'
+    | '/whats-on'
+    | '/board/$postId'
+    | '/board/new'
+    | '/business/$id'
+    | '/news/$storyId'
+    | '/board'
+  id:
+    | '__root__'
+    | '/'
+    | '/account'
+    | '/add-business'
+    | '/admin'
+    | '/applications'
+    | '/directory'
+    | '/login'
+    | '/whats-on'
+    | '/board/$postId'
+    | '/board/new'
+    | '/business/$id'
+    | '/news/$storyId'
+    | '/board/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
+  AddBusinessRoute: typeof AddBusinessRoute
+  AdminRoute: typeof AdminRoute
+  ApplicationsRoute: typeof ApplicationsRoute
+  DirectoryRoute: typeof DirectoryRoute
+  LoginRoute: typeof LoginRoute
+  WhatsOnRoute: typeof WhatsOnRoute
+  BoardPostIdRoute: typeof BoardPostIdRoute
+  BoardNewRoute: typeof BoardNewRoute
+  BusinessIdRoute: typeof BusinessIdRoute
+  NewsStoryIdRoute: typeof NewsStoryIdRoute
+  BoardIndexRoute: typeof BoardIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +208,107 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/add-business': {
+      id: '/add-business'
+      path: '/add-business'
+      fullPath: '/add-business'
+      preLoaderRoute: typeof AddBusinessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/applications': {
+      id: '/applications'
+      path: '/applications'
+      fullPath: '/applications'
+      preLoaderRoute: typeof ApplicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/directory': {
+      id: '/directory'
+      path: '/directory'
+      fullPath: '/directory'
+      preLoaderRoute: typeof DirectoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/whats-on': {
+      id: '/whats-on'
+      path: '/whats-on'
+      fullPath: '/whats-on'
+      preLoaderRoute: typeof WhatsOnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/board/': {
+      id: '/board/'
+      path: '/board'
+      fullPath: '/board/'
+      preLoaderRoute: typeof BoardIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/board/$postId': {
+      id: '/board/$postId'
+      path: '/board/$postId'
+      fullPath: '/board/$postId'
+      preLoaderRoute: typeof BoardPostIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/board/new': {
+      id: '/board/new'
+      path: '/board/new'
+      fullPath: '/board/new'
+      preLoaderRoute: typeof BoardNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/business/$id': {
+      id: '/business/$id'
+      path: '/business/$id'
+      fullPath: '/business/$id'
+      preLoaderRoute: typeof BusinessIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/$storyId': {
+      id: '/news/$storyId'
+      path: '/news/$storyId'
+      fullPath: '/news/$storyId'
+      preLoaderRoute: typeof NewsStoryIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
+  AddBusinessRoute: AddBusinessRoute,
+  AdminRoute: AdminRoute,
+  ApplicationsRoute: ApplicationsRoute,
+  DirectoryRoute: DirectoryRoute,
+  LoginRoute: LoginRoute,
+  WhatsOnRoute: WhatsOnRoute,
+  BoardPostIdRoute: BoardPostIdRoute,
+  BoardNewRoute: BoardNewRoute,
+  BusinessIdRoute: BusinessIdRoute,
+  NewsStoryIdRoute: NewsStoryIdRoute,
+  BoardIndexRoute: BoardIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

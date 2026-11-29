@@ -1,0 +1,104 @@
+{
+  "source": "code-archive",
+  "archive": "locally-judge-ready.zip",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start + React 19 + Tailwind v4 app (Locally — directory, board, events, news, applications, moderation)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schema",
+      "source": "21 PostgreSQL tables, enum, RLS policies, triggers, and RPCs in drizzle/migrations/0000..0003",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "records",
+      "source": "Bundled seed dataset in data/seed (town, categories, businesses, events, notices, news, profiles, board_posts, replies, reactions, review_queue, reports)",
+      "outcome": "migrate",
+      "status": "verified_seed_pending_live_export",
+      "next_action": "Bundled seed records imported and verified; ask user for live production CSV/JSON table exports if they want to replace/add live records"
+    },
+    {
+      "capability": "auth_identities",
+      "source": "Supabase Auth + Lovable Cloud Auth (email/password, Google/Lovable OAuth, 3 demo accounts, 180 seed profiles)",
+      "outcome": "migrate",
+      "status": "pending_user_verification",
+      "next_action": "Demo accounts verified; email/password and Google/Lovable OAuth enabled with verified-email profile linking; live user email-verification flow pending live user export/testing"
+    },
+    {
+      "capability": "authorization",
+      "source": "RLS policies, app_role enum (admin/moderator/resident), user_roles, business_roles, SECURITY DEFINER RPCs",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "Private storage bucket community-images with owner/public/admin RLS policies (no binary files bundled in archive)",
+      "outcome": "migrate",
+      "status": "pending_files",
+      "next_action": "Private community-images bucket and RLS policies created; attach any existing uploaded photos if you want them migrated"
+    },
+    {
+      "capability": "external_providers",
+      "source": "Lovable AI Gateway (@lovable.dev/ai-gateway) for business Q&A and application eligibility; Google & Lovable OAuth via @lovable.dev/cloud-auth-js",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "TanStack Start server functions (town, board, business questions, demo session, application assessment)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "callbacks",
+      "source": "Auth OAuth redirect to window.location.origin",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "webhooks",
+      "source": "None detected",
+      "outcome": "none",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "None detected",
+      "outcome": "none",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "LOVABLE_API_KEY, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY",
+      "outcome": "managed",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "cutover",
+      "source": "No external custom domain or webhook URLs detected",
+      "outcome": "none",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "verification",
+      "source": "Build, unit tests, DB record counts, RLS, demo & email auth, CRUD flow, live browser preview",
+      "outcome": "verify",
+      "status": "verified_preview_pending_live_data",
+      "next_action": "Build OK, 34/34 unit tests pass, 18 seed tables verified, browser home/directory/business/whats-on/add-business/login/admin and post creation verified with 0 console/page errors"
+    }
+  ]
+}
