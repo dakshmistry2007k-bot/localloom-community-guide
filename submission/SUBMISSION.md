@@ -1,125 +1,227 @@
-# Submission
+Submission
+Locally
+Discover Local, Wherever You Go.
 
-Complete the team-specific fields below before submitting. Do not invent a live URL, video, public repository or credentials.
+K-Dub Hacks 2026 · Track 4: Smalltown Bigportal
 
-## Team
+Live site · Demo video · Source code
 
-**Team name:** [ENTER YOUR ACTUAL TEAM NAME]
 
-| Name | Role on the team | Contact (optional) |
-|---|---|---|
-| [Add team member] | [Add role] | |
+Team
+Team name: Team Locally
 
-## What we built
+Name
+Role on the team
+Contact (optional)
+Mayank Saini
+Team Lead
+647-807-6813
+Daksh Mistry
+Team Lead
 
-Locally is a town-focused community portal for the fictional town of Fergie. Visitors can discover independent businesses, see events and notices, read local news and browse community discussions without creating an account. Residents can contribute to a moderated board and claim businesses; business owners can manage their verified listings; administrators review applications and community submissions.
 
-The same responsive website is installable as a Progressive Web App (PWA) on supported phones and desktop browsers. This is one web product with one backend and one canonical URL, not a separate native mobile app or a second submission.
 
-**Live URL:** [ADD PUBLIC DEPLOYMENT URL — REQUIRED]
 
-**Demo video:** [ADD EVENT-COMPLIANT VIDEO URL — REQUIRED]
 
-**Public repo:** [ADD PUBLIC REPOSITORY URL — REQUIRED]
+What we built
+Locally is a digital front door for small towns. It brings independent businesses, events, notices, local news and neighbourhood discussions together in one place, built around the fictional town of Fergie. Mayank Saini and Daksh Mistry made it as Team Locally. All of this can be accessed simply through the sign in interface, where we have created demo accounts. 
 
-**Code:** `src/routes/`, `src/components/`, `src/lib/`, `drizzle/`, `data/`, `submission/DEMO_GUIDE.md`
+Who
+What they can do
+Visitors
+Discover businesses and see what's happening, with no account
+Residents
+Join community discussions, claim listings and report inaccurate information
+Business owners
+Manage their verified listings
+Administrators
+Review business applications, verify ownership and moderate the community
 
-**Integrity:** [TEAM MUST CONFIRM] Nothing in the repo, live site or video is written to influence judges or judging tools, and judges see exactly what every other user sees.
 
-## Demo logins
+Live URL: https://localloom-community-guide.lovable.app/
 
-The login page contains one-click buttons for these roles. Verify each on the deployed environment before marking the check complete.
+Demo video: https://youtu.be/zdg2AKUqcGo
 
-| Role | One-click button in source? | What a judge should try |
-|---|---|---|
-| Demo admin | Yes — verify live | Review the application, post, reply and claim/edit queues; inspect moderation history |
-| Demo resident | Yes — verify live | Create a community post, claim/report a business and submit a business application |
-| Demo business owner | Yes — verify live | Edit the seeded Bannock Bakehouse listing as its verified owner |
+Public repo: https://github.com/dakshmistry2007k-bot/localloom-community-guide
 
-## How to run it locally
+Code: src/routes/ · src/components/ · src/lib/ · drizzle/ · data/
 
-Requirements: Node.js 22+, npm, Python 3, and credentials for the connected Supabase/Lovable project.
+Integrity: Confirmed. The project, repository, deployed website and demonstration represent the work being submitted. We have not intentionally included hidden judge-facing instructions, misleading demonstrations or features designed to manipulate judging systems. Limitations are disclosed below.
 
-```powershell
+
+Demo logins
+One-click buttons are on the sign-in page. Visitors need no login.
+
+Role
+One-click button on the login page?
+What a judge should try
+Demo admin
+Yes
+Open the review queue: business applications, board posts, replies, claims, edits, reports and history
+Demo resident
+Yes
+Submit a community post, claim a business, report inaccurate information
+Demo business owner
+Yes
+Manage Bannock Bakehouse, the account's verified listing
+
+
+
+How to run it locally
+Requirements: Node.js 22+, npm, Python 3, and Supabase and Lovable AI Gateway credentials.
+
+git clone https://github.com/dakshmistry2007k-bot/localloom-community-guide.git
+cd localloom-community-guide
 npm install
-Copy-Item .env.example .env
-# Fill .env with the team's own Supabase and Lovable AI Gateway credentials.
+# create a .env file with your own Supabase and Lovable AI Gateway credentials
 npm run dev
-```
 
-Open the local URL printed by Vite. See `README.md` for the environment variable descriptions and quality-check commands.
+Open the local URL printed by Vite. Other commands: npm run build, npm run lint, npm test.
 
-## Core features checklist
 
-| Core feature | Implementation location | Verification required |
-|---|---|---|
-| C1. Logins, with roles enforced on the server | `src/routes/login.tsx`, `src/hooks/use-auth.tsx`, `src/lib/demo.server.ts`, Supabase policies/functions | Test sign-up/sign-in and all three demo roles on the deployed backend |
-| C2. Business directory without login | `src/routes/directory.tsx`, `src/routes/business/$id.tsx`, `src/lib/town.server.ts` | Test name/category/neighbourhood search, open-now filter and business details as a visitor |
-| C3. Claimable pages and verified-owner edits | `src/components/business/BusinessActions.tsx`, `src/components/business/ListingOwnership.tsx`, `src/routes/business/$id.tsx` | Test a resident claim, admin verification and owner edit on the seeded business |
-| C4. Moderated community board and shareable posts | `src/routes/board/`, `src/components/site/ShareDialog.tsx` | Test resident post submission, admin approval, public post page and sharing preview |
-| C5. Admin review queue | `src/routes/admin.tsx`, `src/lib/` moderation/application functions, database permission functions | Test each queue type and confirm non-admin users are refused by the backend |
+Core features checklist
+Core feature
+Done?
+Where to see it
+C1. Logins, with roles enforced on the server
+Built
+/login · login.tsx · use-auth.tsx · demo.server.ts · Supabase policies and server-side functions
+C2. Business directory, useful without logging in
+Built
+/directory: search, categories, neighbourhoods, open now, hours and contact details · directory.tsx · $id.tsx · town.server.ts
+C3. Claimable pages that verified owners can edit
+Built
+Any business page · BusinessActions.tsx · ListingOwnership.tsx
+C4. Community board, with shareable posts
+Built
+/board: moderated before publishing · board/ · ShareDialog.tsx
+C5. Admin review queue
+Built
+/admin · admin.tsx · moderation and application functions in src/lib/
 
-## Modules we chose to build
 
-| Module | What it does | Where to see it |
-|---|---|---|
-| AI-assisted small-business onboarding | Applies fixed eligibility rules, requests an AI assessment, explains its criteria/flags, and sends uncertain or ineligible cases through an administrator/reconsideration workflow. AI is advisory; a person makes the final listing decision. | `/add-business`, `/applications`, `/admin` → Business applications; `src/lib/eligibility.ts`, `src/lib/applications.functions.ts` |
-| Grounded business Q&A | Answers customer questions from the selected business's public listing facts only and shows which fields/source dates support the answer. | Any `/business/:id` page; `src/components/business/BusinessQuestions.tsx`, `src/lib/business-questions.functions.ts` |
-| Town information hub | Combines event listings, active notices, attributed local-news summaries and the moderated community board. | `/whats-on`, `/news/:storyId`, `/board` |
 
-## Data
+Modules we chose to build
+Module
+What it does
+Where to see it
+AI-assisted small-business onboarding
+Combines fixed eligibility rules (size, local ownership, corporate affiliation) with an AI assessment. Uncertain cases go to a person. AI advises; an administrator decides.
+/add-business, /applications, /admin · eligibility.ts · applications.functions.ts
+Grounded business Q&A chatbot
+Answers questions using the information on that business's public listing, designed not to invent facts and to show what supports each answer.
+Any business page · BusinessQuestions.tsx · business-questions.functions.ts
+Town information hub
+One place for events, notices, local news and community discussion.
+/whats-on, /news/:storyId, /board
 
-| Dataset (manifest id) | Kind | Source and license | Why it is here |
-|---|---|---|---|
-| `fergie-seed` | synthetic | K-Dub Hacks track seed; The Unlicense | Required fictional town data for the demo |
-| `census-2021-weights` | fetched | Statistics Canada 2021 Census Profile; Statistics Canada Open Licence | Group-level weights used in the supplied Fergie seed methodology; no individual data |
-| `met-open-access-works` | fetched | The Metropolitan Museum of Art Collection API; CC0 1.0 for public-domain works | Attributed public-domain artwork data in the supplied open dataset |
 
-**Output of `python data/check_data.py`:** `0 flag(s), 0 warning(s)` at the time this project package was prepared. Re-run it before submission.
 
-## Principles
+Data
+The demo runs on fictional seed data. Fictional businesses are never presented as real ones. Sources and licences are recorded in data/manifest.json.
 
-- **Useful without an account:** directory, business pages, events, notices, local news and approved board posts are public.
-- **Don't stand in the way:** business websites, phone and booking actions are shown when the supplied URL/contact information is usable; the portal does not insert itself into the transaction.
-- **Tell the truth about everyone:** listing source/freshness notes are shown where supplied; the business Q&A uses only listing facts; unknown hours and unavailable details are not guessed. Residents can flag mistakes.
-- **Groups, not people:** application contact details remain private to the applicant/admin workflow; public business pages identify owner verification without publishing a resident's account name; Q&A does not expose internal owner IDs.
-- **Fair to every business:** directory sorting has no paid placement or sponsored ranking.
+Dataset (manifest id)
+Kind
+Source and license
+Why we needed it
+fergie-seed
+Synthetic
+K-Dub Hacks track seed data, The Unlicense
+Required: fictional town businesses and community information
+census-2021-weights
+Fetched
+Statistics Canada, 2021 Census Profile, Statistics Canada Open Licence
+Group-level weights used in the supplied seed methodology; no individual data
+met-open-access-works
+Fetched
+The Metropolitan Museum of Art Collection API, CC0 1.0 (public-domain works)
+Attributed public-domain artwork
 
-Known tradeoff: incomplete source metadata still appears as “Source not recorded”; a future production rollout should prioritize backfilling source records and a clear correction/removal audit trail for every public fact.
 
-## Key decisions and tradeoffs
+Output of python data/check_data.py: 0 flag(s), 0 warning(s) (recorded when the project package was prepared)
 
-- Kept Fergie as a fictional seed town and did not add generated filler businesses or real-person data.
-- Kept maps, GPS, routing and distance ranking out of scope because the track explicitly excludes them and the town's coordinates are fictional.
-- Used a rule-based eligibility floor plus AI assessment: the model can add caution but cannot make the policy more lenient. Human admins make final decisions.
-- Kept business Q&A grounded in public listing fields rather than browsing business websites or collecting visitor questions as personal profiles.
-- Kept public business ownership status separate from a quality rating or endorsement.
 
-## What's not done / must be checked before judging
+Principles
+Principle
+How Locally honours it
+Useful without an account
+Businesses and public town information are open to everyone
+Don't stand in the way
+People contact businesses directly using their available details
+Tell the truth
+Listings use available data with source notes; unknown details are not invented; users can report errors
+Protect personal information
+Private application and account information is meant to stay within user and administrator workflows
+Fair to local businesses
+No paid placement or sponsored rankings
 
-- Public production deployment, public Git repository and event-compliant demo video still need team URLs.
-- All three demo logins, database roles/RLS, storage access and server-side functions must be verified against the connected deployed Supabase project.
-- AI assessment and business Q&A require the connected Lovable AI Gateway secret and a live end-to-end test.
-- Schema.org JSON-LD is generated on business detail pages; validate representative pages with the Schema.org validator before claiming the Lighthouse Keeper bounty.
-- The full npm dependency install, typecheck, lint, automated test suite and production build must pass in the team's environment before release.
-- Mobile/accessibility QA and the final live walkthrough remain required.
 
-## How we used AI
+Where it could still cause harm
 
-Update this section to match the team's actual process. The baseline application was generated/iterated with Lovable. AI assistance was used to review code structure, polish the user interface, document setup/demo flows, and create tests for structured business data. The app's own AI features use the Lovable AI Gateway in server-side handlers.
+An AI assessment could misjudge a real local business, so a person makes the final decision.
+A false ownership claim could hand someone a listing, so claims go to administrator review.
+Moderation protects residents but can delay urgent posts.
+Verified owners' edits are designed to publish immediately, so a mistake can go live without a second look.
+Listing information can go out of date, so residents should confirm important details with the business.
 
-## Work we didn't make
 
-| What | Source | License |
-|---|---|---|
-| React, TanStack, Supabase, Tailwind, Radix UI, Lucide and other dependencies | See `package.json` and each upstream package's license | Retain upstream licenses; do not imply these are Locally-created |
-| Fergie seed data | K-Dub Hacks track package | The Unlicense, as described in `data/manifest.json` |
-| Museum artwork metadata | The Met Collection API | CC0 1.0 for the listed public-domain works |
+Key decisions and tradeoffs
+Decision
+Why
+A fictional town, Fergie
+Demonstrates the platform without presenting invented businesses as real
+No maps, GPS, routing or distance ranking
+Out of scope for the track
+Fixed rules plus AI assessment
+AI cannot make the eligibility policy more lenient
+Responsive website
+One platform for desktop and mobile browsers
 
-## Bonus bounties claimed
 
-Do not claim a bounty until the live implementation has been checked against the exact rubric and the demo video shows it working.
 
-| Bounty | Evidence | Video timestamp |
-|---|---|---|
-| [Only add verified claims here] | | |
+What's not done
+AI automation of admin review: AI assesses business applications to assist administrators, but it does not run the admin queue. People review posts, replies, claims and reports, and make the final decisions.
+End-to-end testing: public pages, the three demo logins and the admin-page block for visitors and residents were checked on the live site (Nov. 29). Submissions, approvals, owner edits, AI answers, server-side refusals and the production build still need testing.
+
+
+How we used AI
+Where
+How AI was used
+Interface
+Lovable and ChatGPT helped build and refine it
+Chatbot
+Business Q&A runs on the Lovable AI Gateway
+Business applications
+The Lovable AI Gateway assesses applications; people decide
+Development support
+Lovable and ChatGPT assisted with initial app development, code review, troubleshooting, documentation and demo preparation
+
+
+Where we kept control: AI cannot loosen the eligibility rules or give final approval. We reviewed and refined the generated work, and we are responsible for what is submitted.
+
+
+Work we didn't make
+What
+Source
+License
+Open-source libraries (React, TanStack, Supabase client, Tailwind, Radix UI, Lucide and others)
+package.json
+Each package's own license
+Integrated AI-model to automate users requests
+
+
+
+
+
+
+
+Bonus bounties claimed
+Bounty
+Evidence
+The Lighthouse Keeper
+Machine-readable business pages. Pages carry Schema.org LocalBusiness JSON-LD built from listing facts: what the business does, its address and opening hours. Try Bannock Bakehouse in validator.schema.org. Code: structured-data.ts, $id.tsx
+The Town Square Stage
+A shared space for community voices. Residents publish through a moderated community board. Each post is credited to its author and has its own shareable page, like this one. Scope: sharing and credit; selling and earnings tracking are not included. Code: board/, ShareDialog.tsx
+The Empty Storefront
+Demand signals from residents. The Looking for filter gathers requests in one view, so an entrepreneur or BIA can spot recurring ones, such as bike repair and swim lessons in the synthetic seed posts. Scope: a person reviews the requests; there is no automated check against local business listings. Code: board/index.tsx, board_posts.json
+
