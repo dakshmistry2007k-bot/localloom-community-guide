@@ -2,7 +2,7 @@
 
 <div align="center">
 
-## 📍 Locally
+## Locally
 
 **Discover Local, Wherever You Go.**
 
@@ -31,10 +31,10 @@ K-Dub Hacks 2026 · Track 4: Smalltown Bigportal
 
 | Who | What they can do |
 |---|---|
-| 👀 **Visitors** | Discover businesses and see what's happening, with no account |
-| 🏘️ **Residents** | Join community discussions, claim listings and report inaccurate information |
-| 🏪 **Business owners** | Manage their verified listings |
-| 🛡️ **Administrators** | Review business applications, verify ownership and moderate the community |
+| **Visitors** | Discover businesses and see what's happening, with no account |
+| **Residents** | Join community discussions, claim listings and report inaccurate information |
+| **Business owners** | Manage their verified listings |
+| **Administrators** | Review business applications, verify ownership and moderate the community |
 
 **Live URL:** https://localloom-community-guide.lovable.app/
 
@@ -54,9 +54,9 @@ One-click buttons are on the [sign-in page](https://localloom-community-guide.lo
 
 | Role | One-click button on the login page? | What a judge should try |
 |---|---|---|
-| **Demo admin** | ✅ Yes | Open the review queue: business applications, board posts, replies, claims, edits, reports and history |
-| **Demo resident** | ✅ Yes | Submit a community post, claim a business, report inaccurate information |
-| **Demo business owner** | ✅ Yes | Manage [Bannock Bakehouse](https://localloom-community-guide.lovable.app/business/bannock-bakehouse), the account's verified listing |
+| **Demo admin** | Yes | Open the review queue: business applications, board posts, replies, claims, edits, reports and history |
+| **Demo resident** | Yes | Submit a community post, claim a business, report inaccurate information |
+| **Demo business owner** | Yes | Manage [Bannock Bakehouse](https://localloom-community-guide.lovable.app/business/bannock-bakehouse), the account's verified listing |
 
 ---
 
@@ -80,11 +80,11 @@ Open the local URL printed by Vite. Other commands: `npm run build`, `npm run li
 
 | Core feature | Done? | Where to see it |
 |---|---|---|
-| **C1.** Logins, with roles enforced on the server | ✅ Built | [`/login`](https://localloom-community-guide.lovable.app/login) · [`login.tsx`](../src/routes/login.tsx) · [`use-auth.tsx`](../src/hooks/use-auth.tsx) · [`demo.server.ts`](../src/lib/demo.server.ts) · Supabase policies and server-side functions |
-| **C2.** Business directory, useful without logging in | ✅ Built | [`/directory`](https://localloom-community-guide.lovable.app/directory): search, categories, neighbourhoods, open now, hours and contact details · [`directory.tsx`](../src/routes/directory.tsx) · [`$id.tsx`](../src/routes/business/$id.tsx) · [`town.server.ts`](../src/lib/town.server.ts) |
-| **C3.** Claimable pages that verified owners can edit | ✅ Built | Any business page · [`BusinessActions.tsx`](../src/components/business/BusinessActions.tsx) · [`ListingOwnership.tsx`](../src/components/business/ListingOwnership.tsx) |
-| **C4.** Community board, with shareable posts | ✅ Built | [`/board`](https://localloom-community-guide.lovable.app/board): moderated before publishing · [`board/`](../src/routes/board) · [`ShareDialog.tsx`](../src/components/site/ShareDialog.tsx) |
-| **C5.** Admin review queue | ✅ Built | `/admin` · [`admin.tsx`](../src/routes/admin.tsx) · moderation and application functions in [`src/lib/`](../src/lib) |
+| **C1.** Logins, with roles enforced on the server | Built | [`/login`](https://localloom-community-guide.lovable.app/login) · [`login.tsx`](../src/routes/login.tsx) · [`use-auth.tsx`](../src/hooks/use-auth.tsx) · [`demo.server.ts`](../src/lib/demo.server.ts) · Supabase policies and server-side functions |
+| **C2.** Business directory, useful without logging in | Built | [`/directory`](https://localloom-community-guide.lovable.app/directory): search, categories, neighbourhoods, open now, hours and contact details · [`directory.tsx`](../src/routes/directory.tsx) · [`$id.tsx`](../src/routes/business/$id.tsx) · [`town.server.ts`](../src/lib/town.server.ts) |
+| **C3.** Claimable pages that verified owners can edit | Built | Any business page · [`BusinessActions.tsx`](../src/components/business/BusinessActions.tsx) · [`ListingOwnership.tsx`](../src/components/business/ListingOwnership.tsx) |
+| **C4.** Community board, with shareable posts | Built | [`/board`](https://localloom-community-guide.lovable.app/board): moderated before publishing · [`board/`](../src/routes/board) · [`ShareDialog.tsx`](../src/components/site/ShareDialog.tsx) |
+| **C5.** Admin review queue | Built | `/admin` · [`admin.tsx`](../src/routes/admin.tsx) · moderation and application functions in [`src/lib/`](../src/lib) |
 
 ---
 
@@ -92,9 +92,9 @@ Open the local URL printed by Vite. Other commands: `npm run build`, `npm run li
 
 | Module | What it does | Where to see it |
 |---|---|---|
-| 🤖 **AI-assisted small-business onboarding** | Combines fixed eligibility rules (size, local ownership, corporate affiliation) with an AI assessment. Uncertain cases go to a person. AI advises; an administrator decides. | `/add-business`, `/applications`, `/admin` · [`eligibility.ts`](../src/lib/eligibility.ts) · [`applications.functions.ts`](../src/lib/applications.functions.ts) |
-| 💬 **Grounded business Q&A chatbot** | Answers questions using the information on that business's public listing, designed not to invent facts and to show what supports each answer. | Any business page · [`BusinessQuestions.tsx`](../src/components/business/BusinessQuestions.tsx) · [`business-questions.functions.ts`](../src/lib/business-questions.functions.ts) |
-| 🗞️ **Town information hub** | One place for events, notices, local news and community discussion. | `/whats-on`, `/news/:storyId`, `/board` |
+| **AI-assisted small-business onboarding** | Combines fixed eligibility rules (size, local ownership, corporate affiliation) with an AI assessment. Uncertain cases go to a person. AI advises; an administrator decides. | `/add-business`, `/applications`, `/admin` · [`eligibility.ts`](../src/lib/eligibility.ts) · [`applications.functions.ts`](../src/lib/applications.functions.ts) |
+| **Grounded business Q&A chatbot** | Answers questions using the information on that business's public listing, designed not to invent facts and to show what supports each answer. | Any business page · [`BusinessQuestions.tsx`](../src/components/business/BusinessQuestions.tsx) · [`business-questions.functions.ts`](../src/lib/business-questions.functions.ts) |
+| **Town information hub** | One place for events, notices, local news and community discussion. | `/whats-on`, `/news/:storyId`, `/board` |
 
 ---
 
@@ -176,6 +176,6 @@ The demo runs on fictional seed data. Fictional businesses are never presented a
 
 | Bounty | Evidence |
 |---|---|
-| 🗼 **The Lighthouse Keeper** | **Machine-readable business pages.** Pages carry Schema.org `LocalBusiness` JSON-LD built from listing facts: what the business does, its address and opening hours. Try [Bannock Bakehouse](https://localloom-community-guide.lovable.app/business/bannock-bakehouse) in [validator.schema.org](https://validator.schema.org/). Code: [`structured-data.ts`](../src/lib/structured-data.ts), [`$id.tsx`](../src/routes/business/$id.tsx) |
-| 🎭 **The Town Square Stage** | **A shared space for community voices.** Residents publish through a moderated [community board](https://localloom-community-guide.lovable.app/board). Each post is credited to its author and has its own shareable page, like [this one](https://localloom-community-guide.lovable.app/board/post_198). *Scope: sharing and credit; selling and earnings tracking are not included.* Code: [`board/`](../src/routes/board), [`ShareDialog.tsx`](../src/components/site/ShareDialog.tsx) |
-| 🏚️ **The Empty Storefront** | **Demand signals from residents.** The [Looking for filter](https://localloom-community-guide.lovable.app/board?kind=looking_for) gathers requests in one view, so an entrepreneur or BIA can spot recurring ones, such as bike repair and swim lessons in the synthetic seed posts. *Scope: a person reviews the requests; there is no automated check against local business listings.* Code: [`board/index.tsx`](../src/routes/board/index.tsx), [`board_posts.json`](../data/seed/board_posts.json) |
+| **The Lighthouse Keeper** | **Machine-readable business pages.** Pages carry Schema.org `LocalBusiness` JSON-LD built from listing facts: what the business does, its address and opening hours. Try [Bannock Bakehouse](https://localloom-community-guide.lovable.app/business/bannock-bakehouse) in [validator.schema.org](https://validator.schema.org/). Code: [`structured-data.ts`](../src/lib/structured-data.ts), [`$id.tsx`](../src/routes/business/$id.tsx) |
+| **The Town Square Stage** | **A shared space for community voices.** Residents publish through a moderated [community board](https://localloom-community-guide.lovable.app/board). Each post is credited to its author and has its own shareable page, like [this one](https://localloom-community-guide.lovable.app/board/post_198). *Scope: sharing and credit; selling and earnings tracking are not included.* Code: [`board/`](../src/routes/board), [`ShareDialog.tsx`](../src/components/site/ShareDialog.tsx) |
+| **The Empty Storefront** | **Demand signals from residents.** The [Looking for filter](https://localloom-community-guide.lovable.app/board?kind=looking_for) gathers requests in one view, so an entrepreneur or BIA can spot recurring ones, such as bike repair and swim lessons in the synthetic seed posts. *Scope: a person reviews the requests; there is no automated check against local business listings.* Code: [`board/index.tsx`](../src/routes/board/index.tsx), [`board_posts.json`](../data/seed/board_posts.json) |
